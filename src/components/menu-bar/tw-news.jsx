@@ -107,7 +107,15 @@ class TWNews extends React.Component {
                     <div className={styles.content}>
                         <div className={styles.text}>
                             {/* eslint-disable-next-line max-len */}
-                            {'Happy New Year! Enjoy the festive theme while it lasts. '}
+                            {'Happy New Year! Participate in '}
+                            <a
+                                href="https://dashblocks.org/studio#129"
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {'Dash New Year Game-Jam Event'}
+                            </a>
+                            {', and enjoy the festive theme while it lasts! '}
                             <button
                                 onClick={this.handleToggleNewYearMode}
                                 className={styles.linkStyle}

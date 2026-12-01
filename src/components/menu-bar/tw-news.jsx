@@ -39,11 +39,10 @@ class TWNews extends React.Component {
     handleToggleNewYearMode () {
         if (isNewYearMode()) {
             localStorage.setItem('dash-new-year-mode', false);
-            window.location.reload();
         } else {
             localStorage.setItem('dash-new-year-mode', true);
-            window.location.reload();
         }
+        window.location.reload();
     }
     handleClose () {
         markAsClosedInLocalStorage(this.props.item, this.props.id);

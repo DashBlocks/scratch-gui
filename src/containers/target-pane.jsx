@@ -126,7 +126,7 @@ class TargetPane extends React.Component {
         const item = {...surpriseSprites[Math.floor(Math.random() * surpriseSprites.length)]};
         randomizeSpritePosition(item);
         const costumes = [];
-        for (let costume of item.costumes) {
+        for (const costume of item.costumes) {
             if (costume.src) {
                 const generatedCostumes = await handleAssetLoad(
                     costume.src.library,
@@ -152,7 +152,7 @@ class TargetPane extends React.Component {
         }
         item.costumes = costumes;
         const sounds = [];
-        for (let sound of item.sounds) {
+        for (const sound of item.sounds) {
             if (sound.src) {
                 const generatedSounds = await handleAssetLoad(
                     sound.src.library,

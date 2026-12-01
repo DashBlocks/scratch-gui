@@ -35,7 +35,7 @@ import * as styles from './menu-bar.css';
 import messagesIcon from './icon--messages.png';
 import mystuffIcon from './icon--mystuff.png';
 import dashLogo from './dash.png';
-import dashNewYearLogo from './dash-new-year.png';
+import dashNewYearLogo from './dash-new-year.svg';
 // eslint-disable-next-line no-unused-vars
 import dashZipprCollabLogo from './dash-zippr-collab-logo.svg';
 import searchIcon from './icon--search.png';
@@ -357,7 +357,10 @@ class LazyMenuBar extends React.Component {
                         item="dash:news2"
                         id="dev-version"
                     />)}
-                    {/* <TWNews item='dash:news3' id='new-year' /> */}
+                    {<TWNews
+                        item="dash:news3"
+                        id="new-year"
+                    />}
                     {<TWNews
                         item="dash:news4"
                         id="support"

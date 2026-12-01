@@ -44,7 +44,7 @@ class SpriteLibrary extends React.PureComponent {
         // Randomize position of library sprite
         randomizeSpritePosition(item);
         const costumes = [];
-        for (let costume of item.costumes) {
+        for (const costume of item.costumes) {
             if (costume.src) {
                 const generatedCostumes = await handleAssetLoad(
                     costume.src.library,
@@ -70,7 +70,7 @@ class SpriteLibrary extends React.PureComponent {
         }
         item.costumes = costumes;
         const sounds = [];
-        for (let sound of item.sounds) {
+        for (const sound of item.sounds) {
             if (sound.src) {
                 const generatedSounds = await handleAssetLoad(
                     sound.src.library,

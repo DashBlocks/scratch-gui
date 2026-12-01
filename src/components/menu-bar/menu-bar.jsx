@@ -100,7 +100,7 @@ import addonsIcon from './addons.svg';
 import errorIcon from './tw-error.svg';
 import advancedIcon from './tw-advanced.svg';
 import dashLogo from './dash.png';
-import dashNewYearLogo from './dash-new-year.png';
+import dashNewYearLogo from './dash-new-year.svg';
 // eslint-disable-next-line no-unused-vars
 import dashZipprCollabLogo from './dash-zippr-collab-logo.svg';
 import searchIcon from './icon--search.png';
@@ -1469,7 +1469,10 @@ class MenuBar extends React.Component {
                     item="dash:news2"
                     id="dev-version"
                 />)}
-                {/* <TWNews item='dash:news3' id='new-year' /> */}
+                {<TWNews
+                    item="dash:news3"
+                    id="new-year"
+                />}
                 {<TWNews
                     item="dash:news4"
                     id="support"

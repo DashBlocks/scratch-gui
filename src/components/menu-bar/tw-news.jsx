@@ -29,11 +29,21 @@ class TWNews extends React.Component {
     constructor (props) {
         super(props);
         bindAll(this, [
+            'handleToggleNewYearMode',
             'handleClose'
         ]);
         this.state = {
             closed: getIsClosedInLocalStorage(props.item, props.id)
         };
+    }
+    handleToggleNewYearMode () {
+        if (isNewYearMode()) {
+            localStorage.setItem('dash-new-year-mode', false);
+            window.location.reload();
+        } else {
+            localStorage.setItem('dash-new-year-mode', true);
+            window.location.reload();
+        }
     }
     handleClose () {
         markAsClosedInLocalStorage(this.props.item, this.props.id);
@@ -99,12 +109,12 @@ class TWNews extends React.Component {
                         <div className={styles.text}>
                             {/* eslint-disable-next-line max-len */}
                             {'Happy New Year! Enjoy the festive theme while it lasts. '}
-                            <a
-                                href={isNewYearMode() ? 'https://dashblocks.org' : 'https://dashblocks.org/?newYearMode'}
-                                rel="noreferrer"
+                            <button
+                                onClick={this.handleToggleNewYearMode}
+                                className={styles.linkStyle}
                             >
                                 {isNewYearMode() ? 'Switch to normal mode.' : 'Switch to new year mode.'}
-                            </a>
+                            </button>
                         </div>
                     </div>
                     <CloseButton

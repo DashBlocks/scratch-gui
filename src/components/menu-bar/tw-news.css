@@ -32,6 +32,10 @@
     color: inherit;
 }
 
+.link-style {
+    text-decoration: underline;
+}
+
 .close {
     flex-shrink: 0;
     margin-right: 0.5rem;

@@ -1530,7 +1530,7 @@ class Interface extends React.PureComponent {
                                 </Tabs>
                             </div>
                         </React.Fragment>
-                    ) : null}
+                    ) : (isNewYearMode() && <NewYearMode />)}
                 </div>
                 {isHomepage && <Footer />}
             </div>

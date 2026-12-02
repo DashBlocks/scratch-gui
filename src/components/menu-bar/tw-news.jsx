@@ -138,7 +138,7 @@ class TWNews extends React.Component {
                                 href="support"
                                 rel="noreferrer"
                             >
-                                {'donating us'}
+                                {'supporting us'}
                             </a>
                             {'!'}
                         </div>

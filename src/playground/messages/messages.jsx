@@ -277,7 +277,7 @@ const Messages = props => {
                         />
                         <FormattedMessage
                             // eslint-disable-next-line max-len
-                            defaultMessage="Congrats! You are now Dasher+, now you can {setDescription} in your profile and upload projects with custom extensions"
+                            defaultMessage="Congrats! You are now Dasher, now you can {setDescription} in your profile and upload projects with custom extensions"
                             description="Displayed when user got promoted to Dasher+ role"
                             id="dash.messages.promotedDasherPlus"
                             values={{
@@ -299,7 +299,7 @@ const Messages = props => {
                             draggable={false}
                         />
                         <FormattedMessage
-                            defaultMessage="You got demoted to Dasher role"
+                            defaultMessage="You got demoted to New Dasher role"
                             description="Displayed when user got demoted to Dasher role"
                             id="dash.messages.demotedDasher"
                         />

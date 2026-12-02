@@ -42,13 +42,14 @@ applyGuiColors(theme);
 const relativeTimeSupported = () => typeof Intl !== 'undefined' && typeof Intl.RelativeTimeFormat !== 'undefined';
 
 const messages = defineMessages({
+    // New Dasher is "Dasher" and Dasher is "Dasher+" is backend
     dasherRole: {
-        defaultMessage: 'Dasher',
+        defaultMessage: 'New Dasher',
         description: '"Dasher" role name',
         id: 'dash.user.role.dasher'
     },
     dasherPlusRole: {
-        defaultMessage: 'Dasher+',
+        defaultMessage: 'Dasher',
         description: '"Dasher+" role name',
         id: 'dash.user.role.dasherPlus'
     },
@@ -868,7 +869,7 @@ const User = props => {
                                 )}
                             </div>
 
-                            {links.length > 0 && (
+                            {session?.role !== 'dasher' && (
                                 <div className={styles.section}>
                                     {links.map((link, index) => (
                                         <div

@@ -33,6 +33,7 @@
 }
 
 .link-style {
+    color: white;
     text-decoration: underline;
     appearance: none;
     background: none;

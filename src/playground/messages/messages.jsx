@@ -22,6 +22,7 @@ import {setSession} from '../../reducers/dash';
 
 import firedIcon from './icon--fired.svg';
 import commentedIcon from './icon--commented.svg';
+import forkedIcon from './icon--forked.svg';
 import featuredIcon from './icon--featured.svg';
 import promotedIcon from './icon--promoted.svg';
 import demotedIcon from './icon--demoted.svg';
@@ -206,7 +207,11 @@ const Messages = props => {
         case 'project-forked':
             return (
                 <>
-                    {/* TODO: Icon */}
+                    <img
+                        className={styles.messageIcon}
+                        src={forkedIcon}
+                        draggable={false}
+                    />
                     <FormattedMessage
                         defaultMessage="{user} forked your project {project}, {checkItOut}!"
                         description="Displayed when someone forked user's project"

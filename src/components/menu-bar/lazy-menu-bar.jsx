@@ -198,14 +198,13 @@ class LazyMenuBar extends React.Component {
 
                     <Divider className={styles.divider} />
                     
-                    {!isScratchDesktop() && <div className={styles.menuBarItem}>
+                    {/* !isScratchDesktop() && <div className={styles.menuBarItem}>
                         <a
                             className={styles.feedbackLink}
                             href="https://scratch.mit.edu/discuss/topic/879252/"
                             rel="noopener noreferrer"
                             target="_blank"
                         >
-                            {/* todo: icon */}
                             <Button className={styles.feedbackButton}>
                                 <FormattedMessage
                                     defaultMessage="{APP_NAME} Forum"
@@ -217,7 +216,7 @@ class LazyMenuBar extends React.Component {
                                 />
                             </Button>
                         </a>
-                    </div>}
+                    </div> */}
                     {!isScratchDesktop() && (
                         <div
                             className={classNames(styles.menuBarItem, styles.hoverable, styles.editorButton)}

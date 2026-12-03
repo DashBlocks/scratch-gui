@@ -1331,14 +1331,13 @@ class MenuBar extends React.Component {
                             />
                         ) : []))}
                     </div>
-                    {!this.props.isPlayerOnly && !isScratchDesktop() && <div className={styles.menuBarItem}>
+                    {/* !this.props.isPlayerOnly && !isScratchDesktop() && <div className={styles.menuBarItem}>
                         <a
                             className={styles.feedbackLink}
                             href="https://scratch.mit.edu/discuss/topic/879252/"
                             rel="noopener noreferrer"
                             target="_blank"
                         >
-                            {/* todo: icon */}
                             <Button className={styles.feedbackButton}>
                                 <FormattedMessage
                                     defaultMessage="{APP_NAME} Forum"
@@ -1350,7 +1349,7 @@ class MenuBar extends React.Component {
                                 />
                             </Button>
                         </a>
-                    </div>}
+                    </div> */}
                 </div>
                 <div className={styles.accountInfoGroup}>
                     {!this.props.isPlayerOnly && <div className={styles.menuBarItem}>

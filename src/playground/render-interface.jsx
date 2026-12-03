@@ -323,14 +323,14 @@ const Footer = () => (
                     </a>
                 </div>
                 <div className={styles.footerSection}>
-                    <a href="https://scratch.mit.edu/discuss/topic/879252/">
+                    {/* <a href="https://scratch.mit.edu/discuss/topic/879252/">
                         <FormattedMessage
                             defaultMessage="Our Forum"
                             description="Link to Dash's forum in Scratch"
                             id="dash.home.forum"
                         />
-                    </a>
-                    <a href="https://scratch.mit.edu/users/damir2809/#comments">
+                    </a> */}
+                    <a href="user#DashBlocks">
                         <FormattedMessage
                             defaultMessage="Feedback & Bugs"
                             description="Link to feedback/bugs page"

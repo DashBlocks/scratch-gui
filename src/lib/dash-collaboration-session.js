@@ -1,5 +1,5 @@
 import * as Y from 'yjs';
-import JSZip from 'jszip';
+import JSZip from '@turbowarp/jszip';
 import AddonHooks from '../addons/hooks';
 import DashCollaboration from './dash-collaboration';
 import CollaborationSocial from './dash-collaboration-social';

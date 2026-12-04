@@ -61,12 +61,12 @@ const messages = defineMessages({
         id: 'dash.admin.manage.promote'
     },
     dasher: {
-        defaultMessage: 'Dasher',
+        defaultMessage: 'New Dasher',
         description: '"Dasher" role name',
         id: 'dash.user.role.dasher'
     },
     dasherPlus: {
-        defaultMessage: 'Dasher+',
+        defaultMessage: 'Dasher',
         description: '"Dasher+" role name',
         id: 'dash.user.role.dasherPlus'
     }

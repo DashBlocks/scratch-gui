@@ -20,7 +20,7 @@ import {
     BLOCKS_TAB_INDEX
 } from '../reducers/editor-tab';
 import DashCollaborationSession from './dash-collaboration-session';
-import closeCollaborationSession from './close-collaboration-session';
+import closeCollaborationSession from './dash-close-collaboration-session';
 import {requestDashApi} from './dash-api';
 
 import log from './log';

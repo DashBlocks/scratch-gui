@@ -15,8 +15,9 @@ import {detectTheme} from '../../lib/themes/themePersistance';
 import screenshotLight from './screenshot-light.png';
 import screenshotDark from './screenshot-dark.png';
 
-const RELEASE_VERSION = '1.2.0';
-const VERSION_IN_FILENAME = '1.2.0';
+const RELEASE_VERSION = '1.3.2';
+const BUILD_VERSION = '7.3.0';
+const VERSION_IN_FILENAME = '1.3.2';
 const RELEASES_DOWNLOAD_URL = `https://github.com/DashBlocks/dash-desktop/releases/download/v${RELEASE_VERSION}`;
 
 /* eslint-disable react/jsx-no-literals, react/jsx-no-bind, react/no-unescaped-entities */
@@ -46,7 +47,7 @@ const Desktop = () => {
                 />
             </section>
             <section>
-                <h2>Install {APP_NAME} Desktop (v{RELEASE_VERSION}):</h2>
+                <h2>Install {APP_NAME} Desktop (release v{RELEASE_VERSION} = web v{BUILD_VERSION}):</h2>
             </section>
             <section>
                 <h2>Windows 10 and later</h2>

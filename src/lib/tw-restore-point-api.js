@@ -1,6 +1,6 @@
 import JSZip from '@turbowarp/jszip';
 import {base64ToArrayBuffer} from './tw-base64-utils';
-import closeCollaborationSession from './close-collaboration-session';
+import closeCollaborationSession from './dash-close-collaboration-session';
 
 const TYPE_AUTOMATIC = 0;
 const TYPE_MANUAL = 1;

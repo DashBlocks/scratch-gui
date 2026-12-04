@@ -16,7 +16,7 @@ import {
     getIsShowingProject
 } from '../reducers/project-state';
 import {setProjectTitle} from '../reducers/project-title';
-import closeCollaborationSession from './close-collaboration-session';
+import closeCollaborationSession from './dash-close-collaboration-session';
 import {
     openLoadingProject,
     closeLoadingProject,

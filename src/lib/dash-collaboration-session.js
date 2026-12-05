@@ -293,7 +293,7 @@ export default class DashCollaborationSession {
             this.resolveReady = resolve;
             this.rejectReady = reject;
         });
-        const timeout = setTimeout(() => this.rejectReady(new Error('Collaboration connection timed out')), 30000);
+        const timeout = setTimeout(() => this.rejectReady(new Error('Collaboration connection timed out')), 3600000);
         try {
             this.client.connect();
             await ready;

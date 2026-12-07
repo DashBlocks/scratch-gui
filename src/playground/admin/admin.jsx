@@ -280,11 +280,11 @@ const Admin = props => {
             </>
         );
     }
-    if (userData.role !== 'dashteam') {
+    if (userData.role !== 'dashteam' && userData.role !== 'dt-moderator') {
         return (
             <>
                 <LazyMenuBar />
-                <div>Not an admin</div>
+                <div>Not a Dash Team</div>
                 <Footer />
             </>
         );

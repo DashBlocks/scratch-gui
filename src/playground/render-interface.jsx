@@ -1346,7 +1346,7 @@ class Interface extends React.PureComponent {
                                                         description.instructions ||
                                                         description.credits ||
                                                         session?.id === authorId || (
-                                                            session?.role === 'dashteam' &&
+                                                            (session?.role === 'dashteam' || session?.role === 'dt-moderator') &&
                                                             projectId !== '0'
                                                         )
                                                     ) && (
@@ -1494,7 +1494,9 @@ class Interface extends React.PureComponent {
                                             description.instructions ||
                                             description.credits ||
                                             session?.id === authorId || (
-                                                session?.role === 'dashteam' && projectId !== '0'
+                                                (session?.role === 'dashteam' || session?.role === 'dt-moderator') &&
+                                                projectId !== '0' &&
+                                                description.isDashProject
                                             )) ? (
                                                 <div
                                                     className={styles.section}
@@ -1503,7 +1505,7 @@ class Interface extends React.PureComponent {
                                                         maxHeight: '520px'
                                                     }}
                                                 >
-                                                    {session?.id === authorId || session?.role === 'dashteam' ? (
+                                                    {session?.id === authorId || session?.role === 'dashteam' || session?.role === 'dt-moderator' ? (
                                                         <BufferedInput
                                                             className={styles.descriptionField}
                                                             maxLength="1000"

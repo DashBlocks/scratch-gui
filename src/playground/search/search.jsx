@@ -95,7 +95,7 @@ const SPECIFIC_QUERIES = {
         [/^author:(\S+)$/i, {
             // eslint-disable-next-line no-unused-vars
             entrypoint: (limit, currentOffset, [_, author]) =>
-                `/users/${author}/projects?limit=${limit}&offset=${currentOffset}`,
+                `/users/profiles/${author}/projects?limit=${limit}&offset=${currentOffset}`,
             resultsKey: 'projects',
             title: (formatMessage, total, pre) => formatMessage(messages.userProjectsTitle, {
                 username: pre,
@@ -103,7 +103,7 @@ const SPECIFIC_QUERIES = {
             }),
             // eslint-disable-next-line no-unused-vars
             pre: async ([_, author]) => {
-                const userReq = await requestDashApi(`/users/${author}`);
+                const userReq = await requestDashApi(`/users/profiles/${author}`);
                 if (!userReq.ok) {
                     throw new Error('Failed to fetch user data');
                 }
@@ -146,7 +146,7 @@ const SPECIFIC_QUERIES = {
         [/^owner:(\S+)$/i, {
             // eslint-disable-next-line no-unused-vars
             entrypoint: (limit, currentOffset, [_, owner]) =>
-                `/users/${owner}/studios?limit=${limit}&offset=${currentOffset}`,
+                `/users/profiles/${owner}/studios?limit=${limit}&offset=${currentOffset}`,
             resultsKey: 'studios',
             title: (formatMessage, total, pre) => formatMessage(messages.userStudiosTitle, {
                 username: pre,
@@ -154,7 +154,7 @@ const SPECIFIC_QUERIES = {
             }),
             // eslint-disable-next-line no-unused-vars
             pre: async ([_, author]) => {
-                const userReq = await requestDashApi(`/users/${author}`);
+                const userReq = await requestDashApi(`/users/profiles/${author}`);
                 if (!userReq.ok) {
                     throw new Error('Failed to fetch user data');
                 }

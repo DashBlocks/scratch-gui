@@ -46,7 +46,7 @@ const UserFollowers = props => {
     const fetchFollowers = async currentOffset => {
         setLoadMoreButtonDisabled(true);
         try {
-            const followersRes = await requestDashApi(`/users/${id}/followers?limit=${limit}&offset=${currentOffset}`, {
+            const followersRes = await requestDashApi(`/users/profiles/${id}/followers?limit=${limit}&offset=${currentOffset}`, {
                 credentials: 'include'
             });
             if (!followersRes.ok) throw new Error('Failed to fetch followers');
@@ -70,7 +70,7 @@ const UserFollowers = props => {
 
         setLoading(true);
         const fetchData = async () => {
-            const userReq = await requestDashApi(`/users/${id}`);
+            const userReq = await requestDashApi(`/users/profiles/${id}`);
             if (!userReq.ok) {
                 setError('Failed to fetch user data');
                 setLoading(false);

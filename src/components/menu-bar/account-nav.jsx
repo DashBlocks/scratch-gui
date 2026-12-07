@@ -87,7 +87,7 @@ const AccountNavComponent = ({
                     id="gui.accountMenu.myStuff"
                 />
             </MenuItemContainer>
-            {role === 'dashteam' && (
+            {(role === 'dashteam' || role === 'dt-moderator') && (
                 <MenuItemContainer href="admin">
                     <FormattedMessage
                         defaultMessage="Admin Panel"

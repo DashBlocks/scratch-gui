@@ -749,7 +749,7 @@ const User = props => {
                                         >
                                             {userData.role === 'dashteam' ?
                                                 props.intl.formatMessage(messages.dashTeamDeveloperRole) :
-                                                userData.role = 'dt-moderator' ?
+                                                userData.role === 'dt-moderator' ?
                                                     props.intl.formatMessage(messages.dashTeamModeratorRole) :
                                                     userData.role === 'dasher+' ?
                                                         props.intl.formatMessage(messages.dasherPlusRole) :

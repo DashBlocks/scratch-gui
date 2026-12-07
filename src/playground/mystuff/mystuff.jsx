@@ -68,7 +68,7 @@ const MyStuff = props => {
         setLoadMoreButtonDisabled(true);
         try {
             const projectsRes = await requestDashApi(
-                `/users/${userId}/projects?limit=${limit}&offset=${currentOffset}`,
+                `/users/profiles/${userId}/projects?limit=${limit}&offset=${currentOffset}`,
                 {credentials: 'include'}
             );
             const projectsData = await projectsRes.json();
@@ -89,7 +89,7 @@ const MyStuff = props => {
         setLoadMoreStudiosDisabled(true);
         try {
             const studiosRes = await requestDashApi(
-                `/users/${userId}/studios?limit=${limit}&offset=${currentOffset}`,
+                `/users/profiles/${userId}/studios?limit=${limit}&offset=${currentOffset}`,
                 {credentials: 'include'}
             );
             const studiosData = await studiosRes.json();
@@ -118,7 +118,7 @@ const MyStuff = props => {
                 return;
             }
             try {
-                const userRes = await requestDashApi(`/users/${session.id}`);
+                const userRes = await requestDashApi(`/users/profiles/${session.id}`);
                 const userDataResult = await userRes.json();
                 if (!userDataResult.ok) throw new Error(userDataResult.error);
 

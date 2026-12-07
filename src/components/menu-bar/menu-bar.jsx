@@ -1593,7 +1593,7 @@ const mapStateToProps = state => {
             state.scratchGui.tw.author.userId === session.id
         ) || (
             session &&
-            session.role === 'dashteam'
+            (session.role === 'dashteam' || session.role === 'dt-moderator')
         ))
     );
     return {

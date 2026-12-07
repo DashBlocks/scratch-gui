@@ -58,10 +58,15 @@ const messages = defineMessages({
         description: '"Dash Supporter" role name',
         id: 'dash.user.role.dashSupporter'
     },
-    dashTeamRole: {
-        defaultMessage: 'Dash Team',
-        description: '"Dash Team" role name',
-        id: 'dash.user.role.dashTeam'
+    dashTeamModeratorRole: {
+        defaultMessage: 'DT: Moderator',
+        description: '"Dash Team: Moderator" role name',
+        id: 'dash.user.role.dashTeamModerator'
+    },
+    dashTeamDeveloperRole: {
+        defaultMessage: 'DT: Developer',
+        description: '"Dash Team: Developer" role name',
+        id: 'dash.user.role.dashTeamDeveloper'
     },
     hoverText: {
         defaultMessage: '{title} by {author}',
@@ -743,12 +748,14 @@ const User = props => {
                                             })}
                                         >
                                             {userData.role === 'dashteam' ?
-                                                props.intl.formatMessage(messages.dashTeamRole) :
-                                                userData.role === 'dasher+' ?
-                                                    props.intl.formatMessage(messages.dasherPlusRole) :
-                                                    userData.role === 'dash-supporter' ?
-                                                        props.intl.formatMessage(messages.dashSupporterRole) :
-                                                        props.intl.formatMessage(messages.dasherRole)}
+                                                props.intl.formatMessage(messages.dashTeamDeveloperRole) :
+                                                userData.role = 'dt-moderator' ?
+                                                    props.intl.formatMessage(messages.dashTeamModeratorRole) :
+                                                    userData.role === 'dasher+' ?
+                                                        props.intl.formatMessage(messages.dasherPlusRole) :
+                                                        userData.role === 'dash-supporter' ?
+                                                            props.intl.formatMessage(messages.dashSupporterRole) :
+                                                            props.intl.formatMessage(messages.dasherRole)}
                                         </span>
                                     </div>
                                     {canOpenAppearance && (
@@ -769,7 +776,7 @@ const User = props => {
                                             key={userData.id}
                                             avatarBackground={avatarBackground}
                                             avatarSrc={`https://api.dashblocks.org/users/avatars/${userData.profile.avatarId}?t=${avatarCacheBuster}`}
-                                            canSave={['dash-supporter', 'dashteam'].includes(session.role)}
+                                            canSave={['dash-supporter', 'dt-moderator', 'dashteam'].includes(session.role)}
                                             user={userData}
                                             onClose={() => setAppearanceOpen(false)}
                                             onSaved={applyAppearance}

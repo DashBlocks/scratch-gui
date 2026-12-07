@@ -128,7 +128,7 @@ const User = props => {
                     currentSession?.username?.toLowerCase() === id?.toLowerCase();
                 setIsMyProfile(isCurrentUser);
                 setSession(currentSession);
-                const userRes = await requestDashApi(`/users/${id}`, {credentials: 'include'});
+                const userRes = await requestDashApi(`/users/profiles/${id}`, {credentials: 'include'});
                 user = await userRes.json();
 
                 if (!user.ok) throw new Error(user.error);
@@ -140,23 +140,23 @@ const User = props => {
                 setAchievements(user.user.profile.achievements);
                 setLinks(user.user.profile.links);
 
-                const projectsRes = await requestDashApi(`/users/${id}/projects?limit=20&offset=0`);
+                const projectsRes = await requestDashApi(`/users/profiles/${id}/projects?limit=20&offset=0`);
                 const projectsData = await projectsRes.json();
                 setProjects(projectsData.projects);
 
-                const studiosRes = await requestDashApi(`/users/${id}/studios?limit=20&offset=0`);
+                const studiosRes = await requestDashApi(`/users/profiles/${id}/studios?limit=20&offset=0`);
                 const studiosData = await studiosRes.json();
                 setStudios(studiosData.studios);
 
-                const followersRes = await requestDashApi(`/users/${id}/followers?limit=20&offset=0`);
+                const followersRes = await requestDashApi(`/users/profiles/${id}/followers?limit=20&offset=0`);
                 const followersData = await followersRes.json();
                 setFollowers(followersData.followers);
 
-                const followingRes = await requestDashApi(`/users/${id}/following?limit=20&offset=0`);
+                const followingRes = await requestDashApi(`/users/profiles/${id}/following?limit=20&offset=0`);
                 const followingData = await followingRes.json();
                 setFollowing(followingData.following);
 
-                const actionsRes = await requestDashApi(`/users/${id}/actions?limit=20&offset=0`);
+                const actionsRes = await requestDashApi(`/users/profiles/${id}/actions?limit=20&offset=0`);
                 const actionsData = await actionsRes.json();
                 setActions(actionsData.actions);
                 setHasMoreActions(actionsData.actions.length === 20);
@@ -395,7 +395,7 @@ const User = props => {
 
         const endpoint = isFollowing ? 'unfollow' : 'follow';
         try {
-            const response = await requestDashApi(`/users/${id}/${endpoint}`, {
+            const response = await requestDashApi(`/users/profiles/${id}/${endpoint}`, {
                 method: 'POST',
                 credentials: 'include'
             });
@@ -404,13 +404,13 @@ const User = props => {
                 throw new Error(data.error);
             }
             setIsFollowing(prev => !prev);
-            const userRes = await requestDashApi(`/users/${id}`, {credentials: 'include'});
+            const userRes = await requestDashApi(`/users/profiles/${id}`, {credentials: 'include'});
             const user = await userRes.json();
             if (!user.ok) throw new Error(user.error);
             // Only Dasher+ or higher can do this
             if (user.user.role === 'dasher') setDescriptionDisabled(true);
             setUserData(user.user);
-            const followersRes = await requestDashApi(`/users/${id}/followers?limit=20&offset=0`);
+            const followersRes = await requestDashApi(`/users/profiles/${id}/followers?limit=20&offset=0`);
             const followersData = await followersRes.json();
             setFollowers(followersData.followers);
         } catch (caughtError) {
@@ -434,7 +434,7 @@ const User = props => {
         }));
         try {
             let response;
-            if (session?.role === 'dashteam' && !isMyProfile) {
+            if ((session?.role === 'dashteam' || session?.role === 'dt-moderator') && !isMyProfile) {
                 response = await requestDashApi(`/users/set-description?target=${userData.username}`, {
                     method: 'POST',
                     headers: {
@@ -640,7 +640,7 @@ const User = props => {
     const handleLoadMoreActions = async () => {
         setActionsLoading(true);
         try {
-            const response = await requestDashApi(`/users/${id}/actions?limit=20&offset=${actionsOffset}`);
+            const response = await requestDashApi(`/users/profiles/${id}/actions?limit=20&offset=${actionsOffset}`);
             const data = await response.json();
             if (!data.ok) throw new Error(data.error);
             setActions(prev => [...prev, ...data.actions]);
@@ -844,7 +844,7 @@ const User = props => {
                                         id="dash.home.tab.description"
                                     />
                                 </h4>
-                                {isMyProfile || session?.role === 'dashteam' ? (
+                                {isMyProfile || session?.role === 'dashteam' || session?.role === 'dt-moderator' ? (
                                     <BufferedInput
                                         className={styles.descriptionField}
                                         maxLength="1000"

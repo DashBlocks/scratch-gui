@@ -1496,7 +1496,13 @@ class Interface extends React.PureComponent {
                                             session?.id === authorId || (
                                                 (session?.role === 'dashteam' || session?.role === 'dt-moderator') &&
                                                 projectId !== '0' &&
-                                                description.isDashProject
+                                                (
+                                                    description.isDashProject ?
+                                                        true : !(
+                                                            description.instructions === 'unshared' ||
+                                                            description.credits === 'unshared'
+                                                        )
+                                                )
                                             )) ? (
                                                 <div
                                                     className={styles.section}

@@ -247,7 +247,7 @@ const Comments = ({className, headerClassName, intl, targetId, scope, session, o
 
     const busy = loading || sending || deleting !== null;
     const canDelete = comment => session?.id && (
-        session.role === 'dashteam' || String(session.id) === String(comment.author.id) ||
+        session.role === 'dashteam' || session.role === 'dt-moderator' || String(session.id) === String(comment.author.id) ||
         (scope === 'projects' && String(session.id) === String(ownerId))
     );
     const composer = enabled && session?.id ? (
@@ -414,9 +414,12 @@ const Comments = ({className, headerClassName, intl, targetId, scope, session, o
                     dir="auto"
                 >
                     {comment.replyTo && (
-                        <a href={`./user#${comment.replyTo.authorId}`}>
-                            {`@${comment.replyTo.username} `}
-                        </a>
+                        <>
+                            <a href={`./user#${comment.replyTo.authorId}`}>
+                                {`@${comment.replyTo.username}`}
+                            </a>
+                            {' '}
+                        </>
                     )}
                     {decorate(comment.content, true)}
                 </div>

@@ -276,7 +276,7 @@ class Appearance extends React.Component {
         let applied = 0;
         try {
             for (const [endpoint, body] of changes) {
-                const response = await requestDashApi(`/users/profiles/${endpoint}`, {
+                const response = await requestDashApi(`/users/${endpoint}`, {
                     method: 'POST',
                     credentials: 'include',
                     headers: {'Content-Type': 'application/json'},

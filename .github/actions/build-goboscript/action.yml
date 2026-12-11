@@ -1,0 +1,34 @@
+name: Build Goboscript WASM
+description: Build the compiler and decompiler for the Dash text editor
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: aspizu/goboscript
+        ref: e4e97cd2fd336a6b4ad98c67223c5f48359f66da
+        path: .wasm-src/goboscript
+        persist-credentials: false
+
+    - uses: actions/checkout@v4
+      with:
+        repository: aspizu/sb2gs
+        ref: f0c780308d8bb8c1365fb4bbd81528bed2779120
+        path: .wasm-src/sb2gs
+        persist-credentials: false
+
+    - uses: jetli/wasm-pack-action@v0.4.0
+      with:
+        version: latest
+
+    - name: Build browser modules
+      shell: bash
+      run: |
+        rustup toolchain install nightly stable --profile minimal
+        out="$GITHUB_WORKSPACE/static/goboscript"
+
+        RUSTUP_TOOLCHAIN=nightly RUSTFLAGS="" wasm-pack build .wasm-src/goboscript \
+          --release --target web --out-dir "$out/compiler" --out-name goboscript
+
+        RUSTUP_TOOLCHAIN=stable wasm-pack build .wasm-src/sb2gs/crates/wasm \
+          --release --target web --out-dir "$out/decompiler" --out-name sb2gs_wasm

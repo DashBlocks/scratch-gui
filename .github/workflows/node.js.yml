@@ -19,5 +19,7 @@ jobs:
         cache: npm
     - run: npm ci --legacy-peer-deps
     - run: git lfs pull
+    - name: Build Goboscript WASM
+      uses: ./.github/actions/build-goboscript
     - run: npm run build
     - run: npm run test:unit

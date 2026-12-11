@@ -361,3 +361,99 @@
 .editor-button {
     padding: 1rem;
 }
+
+
+.menu-bar:has(.menu-bar-search) {
+    padding-inline: max(1rem, calc((100% - 1160px) / 2));
+    align-items: center;
+    gap: 0;
+    font-size: 0.875rem;
+}
+
+.menu-bar:has(.menu-bar-search) > .main-menu {
+    order: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 0;
+}
+
+.menu-bar:has(.menu-bar-search) > .settings-menu {
+    order: 1;
+    flex: 0 0 auto;
+    gap: 0;
+}
+
+.menu-bar:has(.menu-bar-search) > .account-info-group {
+    order: 2;
+    flex: 0 0 auto;
+    gap: 0;
+}
+
+.menu-bar:has(.menu-bar-search) .dash-logo {
+    height: 2rem;
+    transition: opacity 0.15s ease;
+}
+
+.menu-bar:has(.menu-bar-search) .dash-logo:hover {
+    height: 2rem;
+    opacity: 0.85;
+}
+
+.menu-bar:has(.menu-bar-search) .divider {
+    display: none;
+}
+
+.menu-bar:has(.menu-bar-search) .menu-bar-item {
+    padding-inline: 0.625rem;
+    transition: background-color 0.15s ease;
+}
+
+.menu-bar:has(.menu-bar-search) .menu-bar-item.hoverable:hover {
+    background-color: $ui-black-transparent;
+}
+
+.menu-bar:has(.menu-bar-search) .menu-bar-search {
+    flex: 1 1 12rem;
+    width: auto;
+    min-width: 6rem;
+    margin-inline: 0.75rem;
+}
+
+.menu-bar:has(.menu-bar-search) .menu-bar-search-input {
+    width: 100%;
+    font-size: 0.875rem;
+    font-weight: normal;
+}
+
+.menu-bar:has(.menu-bar-search) .menu-bar-search-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.menu-bar:has(.menu-bar-search) .menu-bar-button {
+    border: 0;
+    box-shadow: none;
+}
+
+.menu-bar:has(.menu-bar-search) .profile-icon {
+    width: 1.75rem;
+}
+
+.menu-bar:has(.menu-bar-search) .editor-button {
+    padding: 0 0.75rem;
+}
+
+.menu-bar:has(.menu-bar-search) .account-info-group .menu-bar-item {
+    padding-inline: 0.5rem;
+}
+
+@media only screen and (max-width: 1000px) {
+    .menu-bar:has(.menu-bar-search) {
+        padding-inline: 0.5rem;
+    }
+
+    .menu-bar:has(.menu-bar-search) .menu-bar-search {
+        margin-inline: 0.25rem;
+    }
+}

@@ -32,6 +32,9 @@ jobs:
         run: npm run pull-assets
         if: ${{ inputs.update_deps }}
 
+      - name: Build Goboscript WASM
+        uses: ./.github/actions/build-goboscript
+
       - name: Build Scratch
         run: npm run build
       

@@ -86,7 +86,7 @@ const messages = defineMessages({
     descriptionInputPlaceholderForDasher: {
         id: 'dash.user.description.inputPlaceholderForDasher',
         description: 'Placeholder for notifying that descriptions are only available for Dasher+ role and higher',
-        defaultMessage: 'Descriptions are available only for Dasher+ role and higher. Come back later!'
+        defaultMessage: 'Descriptions are available only for Dasher role and higher. Come back later!'
     }
 });
 

@@ -5,15 +5,15 @@ runs:
   steps:
     - uses: actions/checkout@v4
       with:
-        repository: aspizu/goboscript
-        ref: e4e97cd2fd336a6b4ad98c67223c5f48359f66da
+        repository: DashBlocks/dropyscript
+        ref: main
         path: .wasm-src/goboscript
         persist-credentials: false
 
     - uses: actions/checkout@v4
       with:
-        repository: aspizu/sb2gs
-        ref: f0c780308d8bb8c1365fb4bbd81528bed2779120
+        repository: DashBlocks/sb2gs
+        ref: main
         path: .wasm-src/sb2gs
         persist-credentials: false
 

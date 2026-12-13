@@ -13,7 +13,7 @@ runs:
     - uses: actions/checkout@v4
       with:
         repository: DashBlocks/sb2gs
-        ref: main
+        ref: wasm
         path: .wasm-src/sb2gs
         persist-credentials: false
 

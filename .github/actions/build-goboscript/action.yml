@@ -1,4 +1,4 @@
-name: Build Goboscript WASM
+name: Build Dropyscript WASM
 description: Build the compiler and decompiler for the Dash text editor
 runs:
   using: composite

@@ -90,6 +90,12 @@ const base = {
         {
             test: /\.css$/,
             oneOf: [{
+                include: /node_modules[\\/]monaco-editor[\\/]/,
+                use: ['style-loader', {
+                    loader: 'css-loader',
+                    options: {modules: false}
+                }]
+            }, {
                 include: /node_modules[\\/]scratch-paint[\\/]/,
                 use: [{
                     loader: 'style-loader'
@@ -145,6 +151,11 @@ const base = {
                     }
                 }]
             }]
+        },
+        {
+            test: /\.ttf$/,
+            include: /node_modules[\\/]monaco-editor[\\/]/,
+            type: 'asset/resource'
         }]
     },
     plugins: [

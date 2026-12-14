@@ -248,6 +248,19 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
                 hasDraft.current = true;
                 monaco.editor.removeAllMarkers('goboscript');
                 setFiles(current => ({...current, [filePath]: value}));
+                vm.compileGoboscript(wasmURL, files)
+                    .then(async data => {
+                        const {goboscript} = await vm.getGoboscriptTools(wasmURL);
+                        const {markers} = createDiagnosticMarkers(
+                            goboscript,
+                            data.artifact,
+                            files
+                        );
+                        setDiagnosticMarkers(modelPrefix, markers);
+                    })
+                    .catch(reason => {
+                        setError(reason.message || String(reason));
+                    });
             }}
         />
     );

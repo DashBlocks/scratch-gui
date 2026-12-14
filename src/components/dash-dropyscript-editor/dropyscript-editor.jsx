@@ -191,6 +191,40 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         };
     }, [active, vm]);
 
+    useEffect(() => {
+        if (!active) return;
+
+        let cancelled = false;
+        let decompileRequest = 0;
+        const handleProjectChanged = () => {
+            if (vm.isApplyingGoboscriptProject) return;
+
+            const request = ++decompileRequest;
+            setError(null);
+            setFiles(null);
+            monaco.editor.removeAllMarkers('goboscript');
+
+            vm.decompileGoboscript(wasmURL)
+                .then(projectFiles => {
+                    if (!cancelled && request === decompileRequest) {
+                        filesRef.current = projectFiles;
+                        setFiles(projectFiles);
+                    }
+                })
+                .catch(reason => {
+                    if (!cancelled && request === decompileRequest) {
+                        setError(reason.message || String(reason));
+                    }
+                });
+        };
+
+        vm.on('PROJECT_CHANGED', handleProjectChanged);
+        return () => {
+            cancelled = true;
+            vm.removeListener('PROJECT_CHANGED', handleProjectChanged);
+        };
+    }, [active, vm]);
+
     useEffect(() => () => {
         compileRequest.current++;
         clearTimeout(compileTimer.current);

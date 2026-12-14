@@ -169,6 +169,37 @@
     position: relative;
 }
 
+.code-tabs-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.code-tabs-header .tab-list {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+}
+
+.code-mode-buttons {
+    flex-shrink: 0;
+    margin-inline-end: 0.25rem;
+}
+
+.blocks-code-pane,
+.text-code-pane {
+    position: absolute;
+    inset: 0;
+}
+
+.blocks-code-pane {
+    display: flex;
+}
+
+.hidden-code-pane {
+    display: none;
+}
+
 .stage-and-target-wrapper {
     /*
         Makes rows for children:

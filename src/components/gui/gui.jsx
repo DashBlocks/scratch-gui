@@ -14,6 +14,8 @@ import CostumeTab from '../../containers/costume-tab.jsx';
 import TargetPane from '../../containers/target-pane.jsx';
 import SoundTab from '../../containers/sound-tab.jsx';
 import StageWrapper from '../../containers/stage-wrapper.jsx';
+import ToggleButtons from '../toggle-buttons/toggle-buttons.jsx';
+import DropyscriptEditor from '../dash-dropyscript-editor/dropyscript-editor.jsx';
 import Loader from '../loader/loader.jsx';
 import Box from '../box/box.jsx';
 import MenuBar from '../menu-bar/menu-bar.jsx';
@@ -51,6 +53,8 @@ import addExtensionIcon from './icon--extensions.svg';
 import codeIcon from '!../../lib/tw-recolor/build!./icon--code.svg';
 import costumesIcon from '!../../lib/tw-recolor/build!./icon--costumes.svg';
 import soundsIcon from '!../../lib/tw-recolor/build!./icon--sounds.svg';
+
+import textCodeIcon from '!../../lib/tw-recolor/build!./icon--text-code.svg';
 
 const messages = defineMessages({
     addExtension: {
@@ -151,6 +155,7 @@ const GUIComponent = props => {
         soundsTabVisible,
         stageSizeMode,
         targetIsStage,
+        editingTargetId,
         telemetryModalVisible,
         theme,
         tipsLibraryVisible,
@@ -164,6 +169,35 @@ const GUIComponent = props => {
         vm,
         ...componentProps
     } = omit(props, 'dispatch');
+    const [codeMode, setCodeMode] = React.useState('blocks');
+    const [codeProjectRevision, setCodeProjectRevision] = React.useState(0);
+    const textMode = codeMode === 'text';
+
+    React.useEffect(() => {
+        const handleProjectLoaded = () => {
+            setCodeMode('blocks');
+            setCodeProjectRevision(current => current + 1);
+        };
+
+        vm.runtime.on('PROJECT_LOADED', handleProjectLoaded);
+        return () => vm.runtime.removeListener('PROJECT_LOADED', handleProjectLoaded);
+    }, [vm]);
+
+    const codeModeButtons = [
+        {
+            handleClick: () => setCodeMode('blocks'),
+            icon: codeIcon,
+            isSelected: !textMode,
+            title: 'Blocks'
+        },
+        {
+            handleClick: () => setCodeMode('text'),
+            icon: textCodeIcon,
+            isSelected: textMode,
+            title: 'Text'
+        }
+    ];
+
     if (children) {
         return <Box {...componentProps}>{children}</Box>;
     }
@@ -354,87 +388,116 @@ const GUIComponent = props => {
                                 selectedTabPanelClassName={tabClassNames.tabPanelSelected}
                                 onSelect={onActivateTab}
                             >
-                                <TabList className={tabClassNames.tabList}>
-                                    <Tab className={tabClassNames.tab}>
-                                        <img
-                                            draggable={false}
-                                            src={codeIcon()}
-                                        />
-                                        <FormattedMessage
-                                            defaultMessage="Code"
-                                            description="Button to get to the code panel"
-                                            id="gui.gui.codeTab"
-                                        />
-                                    </Tab>
-                                    <Tab
-                                        className={tabClassNames.tab}
-                                        onClick={onActivateCostumesTab}
-                                    >
-                                        <img
-                                            draggable={false}
-                                            src={costumesIcon()}
-                                        />
-                                        {targetIsStage ? (
-                                            <FormattedMessage
-                                                defaultMessage="Backdrops"
-                                                description="Button to get to the backdrops panel"
-                                                id="gui.gui.backdropsTab"
+                                <div className={styles.codeTabsHeader}>
+                                    <TabList className={tabClassNames.tabList}>
+                                        <Tab className={tabClassNames.tab}>
+                                            <img
+                                                draggable={false}
+                                                src={codeIcon()}
                                             />
-                                        ) : (
                                             <FormattedMessage
-                                                defaultMessage="Costumes"
-                                                description="Button to get to the costumes panel"
-                                                id="gui.gui.costumesTab"
+                                                defaultMessage="Code"
+                                                description="Button to get to the code panel"
+                                                id="gui.gui.codeTab"
                                             />
-                                        )}
-                                    </Tab>
-                                    <Tab
-                                        className={tabClassNames.tab}
-                                        onClick={onActivateSoundsTab}
-                                    >
-                                        <img
-                                            draggable={false}
-                                            src={soundsIcon()}
-                                        />
-                                        <FormattedMessage
-                                            defaultMessage="Sounds"
-                                            description="Button to get to the sounds panel"
-                                            id="gui.gui.soundsTab"
-                                        />
-                                    </Tab>
-                                </TabList>
-                                <TabPanel className={tabClassNames.tabPanel}>
-                                    <Box className={styles.blocksWrapper}>
-                                        <Blocks
-                                            key={`${blocksId}/${theme.id}`}
-                                            canUseCloud={canUseCloud}
-                                            grow={1}
-                                            isVisible={blocksTabVisible}
-                                            options={{
-                                                media: `${basePath}static/${theme.getBlocksMediaFolder()}/`
-                                            }}
-                                            stageSize={stageSize}
-                                            onOpenCustomExtensionModal={onOpenCustomExtensionModal}
-                                            theme={theme}
-                                            vm={vm}
-                                        />
-                                    </Box>
-                                    <Box className={styles.extensionButtonContainer}>
-                                        <button
-                                            className={styles.extensionButton}
-                                            title={intl.formatMessage(messages.addExtension)}
-                                            onClick={onExtensionButtonClick}
+                                        </Tab>
+                                        <Tab
+                                            className={tabClassNames.tab}
+                                            onClick={onActivateCostumesTab}
                                         >
                                             <img
-                                                className={styles.extensionButtonIcon}
                                                 draggable={false}
-                                                src={addExtensionIcon}
+                                                src={costumesIcon()}
                                             />
-                                        </button>
-                                    </Box>
-                                    <Box className={styles.watermark}>
-                                        <Watermark />
-                                    </Box>
+                                            {targetIsStage ? (
+                                                <FormattedMessage
+                                                    defaultMessage="Backdrops"
+                                                    description="Button to get to the backdrops panel"
+                                                    id="gui.gui.backdropsTab"
+                                                />
+                                            ) : (
+                                                <FormattedMessage
+                                                    defaultMessage="Costumes"
+                                                    description="Button to get to the costumes panel"
+                                                    id="gui.gui.costumesTab"
+                                                />
+                                            )}
+                                        </Tab>
+                                        <Tab
+                                            className={tabClassNames.tab}
+                                            onClick={onActivateSoundsTab}
+                                        >
+                                            <img
+                                                draggable={false}
+                                                src={soundsIcon()}
+                                            />
+                                            <FormattedMessage
+                                                defaultMessage="Sounds"
+                                                description="Button to get to the sounds panel"
+                                                id="gui.gui.soundsTab"
+                                            />
+                                        </Tab>
+                                    </TabList>
+                                    {blocksTabVisible && (
+                                        <ToggleButtons
+                                            buttons={codeModeButtons}
+                                            className={styles.codeModeButtons}
+                                        />
+                                    )}
+                                </div>
+                                <TabPanel className={tabClassNames.tabPanel}>
+                                    <div
+                                        className={classNames(styles.blocksCodePane, {
+                                            [styles.hiddenCodePane]: textMode
+                                        })}
+                                    >
+                                        <Box className={styles.blocksWrapper}>
+                                            <Blocks
+                                                key={`${blocksId}/${theme.id}`}
+                                                canUseCloud={canUseCloud}
+                                                grow={1}
+                                                isVisible={blocksTabVisible && !textMode}
+                                                options={{
+                                                    media: `${basePath}static/${theme.getBlocksMediaFolder()}/`
+                                                }}
+                                                stageSize={stageSize}
+                                                onOpenCustomExtensionModal={onOpenCustomExtensionModal}
+                                                theme={theme}
+                                                vm={vm}
+                                            />
+                                        </Box>
+                                        <Box className={styles.extensionButtonContainer}>
+                                            <button
+                                                className={styles.extensionButton}
+                                                title={intl.formatMessage(messages.addExtension)}
+                                                onClick={onExtensionButtonClick}
+                                            >
+                                                <img
+                                                    className={styles.extensionButtonIcon}
+                                                    draggable={false}
+                                                    src={addExtensionIcon}
+                                                />
+                                            </button>
+                                        </Box>
+                                        <Box className={styles.watermark}>
+                                            <Watermark />
+                                        </Box>
+                                    </div>
+                                    <div
+                                        className={classNames(styles.textCodePane, {
+                                            [styles.hiddenCodePane]: !textMode
+                                        })}
+                                    >
+                                        <DropyscriptEditor
+                                            key={codeProjectRevision}
+                                            active={blocksTabVisible && textMode}
+                                            basePath={basePath}
+                                            dark={theme.isDark()}
+                                            editingTargetId={editingTargetId}
+                                            revision={codeProjectRevision}
+                                            vm={vm}
+                                        />
+                                    </div>
                                 </TabPanel>
                                 <TabPanel className={tabClassNames.tabPanel}>
                                     {costumesTabVisible ? <CostumeTab
@@ -549,6 +612,7 @@ GUIComponent.propTypes = {
     soundsTabVisible: PropTypes.bool,
     stageSizeMode: PropTypes.oneOf(Object.keys(STAGE_SIZE_MODES)),
     targetIsStage: PropTypes.bool,
+    editingTargetId: PropTypes.string,
     telemetryModalVisible: PropTypes.bool,
     theme: PropTypes.instanceOf(Theme),
     tipsLibraryVisible: PropTypes.bool,
@@ -590,6 +654,7 @@ const mapStateToProps = state => ({
     isWindowFullScreen: state.scratchGui.tw.isWindowFullScreen,
     // This is the button's mode, as opposed to the actual current state
     blocksId: state.scratchGui.timeTravel.year.toString(),
+    editingTargetId: state.scratchGui.targets.editingTarget,
     stageSizeMode: state.scratchGui.stageSize.stageSize,
     theme: state.scratchGui.theme.theme
 });

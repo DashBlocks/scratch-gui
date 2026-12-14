@@ -174,6 +174,7 @@ const GUIComponent = props => {
 
     React.useEffect(() => {
         const handleProjectLoaded = () => {
+            if (vm.isApplyingGoboscriptProject) return;
             setCodeMode('blocks');
             setCodeProjectRevision(current => current + 1);
         };

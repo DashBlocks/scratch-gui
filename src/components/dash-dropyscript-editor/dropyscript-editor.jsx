@@ -150,6 +150,10 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
     const [readOnly, setReadOnly] = useState(false);
     const wasmURL = new URL('goboscript/', window.location.href);
     const hasDraft = React.useRef(false);
+    const filesRef = React.useRef(null);
+    const compileRequest = React.useRef(0);
+    const compileTimer = React.useRef(null);
+    const applyChain = React.useRef(Promise.resolve());
     const modelPrefix = `dash://dropyscript/${revision}/`;
 
     useEffect(() => {
@@ -173,7 +177,10 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
 
         vm.decompileGoboscript(wasmURL)
             .then(projectFiles => {
-                if (!cancelled && !hasDraft.current) setFiles(projectFiles);
+                if (!cancelled && !hasDraft.current) {
+                    filesRef.current = projectFiles;
+                    setFiles(projectFiles);
+                }
             })
             .catch(reason => {
                 if (!cancelled && !hasDraft.current) setError(reason.message || String(reason));
@@ -184,38 +191,9 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         };
     }, [active, vm]);
 
-    useEffect(() => {
-        if (active || !hasDraft.current) return;
-
-        let cancelled = false;
-        setError(null);
-        monaco.editor.removeAllMarkers('goboscript');
-
-        vm.compileGoboscript(wasmURL, files)
-            .then(async data => {
-                const {goboscript} = await vm.getGoboscriptTools(wasmURL);
-                const {markers, hasErrors} = createDiagnosticMarkers(
-                    goboscript,
-                    data.artifact,
-                    files
-                );
-
-                if (!cancelled) setDiagnosticMarkers(modelPrefix, markers);
-                if (cancelled || hasErrors) return;
-
-                await vm.loadProject(data.sb3);
-                hasDraft.current = false;
-            })
-            .catch(reason => {
-                if (!cancelled) setError(reason.message || String(reason));
-            });
-
-        return () => {
-            cancelled = true;
-        };
-    }, [active, vm, modelPrefix]);
-
     useEffect(() => () => {
+        compileRequest.current++;
+        clearTimeout(compileTimer.current);
         for (const model of monaco.editor.getModels()) {
             if (model.uri.toString().startsWith(modelPrefix)) model.dispose();
         }
@@ -246,21 +224,57 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
             onChange={value => {
                 if (readOnly || typeof value !== 'string') return;
                 hasDraft.current = true;
+                setError(null);
                 monaco.editor.removeAllMarkers('goboscript');
-                setFiles(current => ({...current, [filePath]: value}));
-                vm.compileGoboscript(wasmURL, files)
-                    .then(async data => {
+
+                const nextFiles = {...filesRef.current, [filePath]: value};
+                filesRef.current = nextFiles;
+                setFiles(nextFiles);
+
+                const request = ++compileRequest.current;
+                clearTimeout(compileTimer.current);
+                compileTimer.current = setTimeout(async () => {
+                    try {
+                        const data = await vm.compileGoboscript(wasmURL, nextFiles);
+                        if (request !== compileRequest.current) return;
+
                         const {goboscript} = await vm.getGoboscriptTools(wasmURL);
-                        const {markers} = createDiagnosticMarkers(
+                        if (request !== compileRequest.current) return;
+
+                        const {markers, hasErrors} = createDiagnosticMarkers(
                             goboscript,
                             data.artifact,
-                            files
+                            nextFiles
                         );
                         setDiagnosticMarkers(modelPrefix, markers);
-                    })
-                    .catch(reason => {
-                        setError(reason.message || String(reason));
-                    });
+                        if (hasErrors) return;
+
+                        const applyProject = applyChain.current
+                            .catch(() => {})
+                            .then(async () => {
+                                if (request !== compileRequest.current) return;
+
+                                // eslint-disable-next-line require-atomic-updates
+                                vm.isApplyingGoboscriptProject = true;
+                                try {
+                                    await vm.loadProject(data.sb3);
+                                } finally {
+                                    // eslint-disable-next-line require-atomic-updates
+                                    vm.isApplyingGoboscriptProject = false;
+                                }
+
+                                if (request === compileRequest.current) {
+                                    hasDraft.current = false;
+                                }
+                            });
+                        applyChain.current = applyProject;
+                        await applyProject;
+                    } catch (reason) {
+                        if (request === compileRequest.current) {
+                            setError(reason.message || String(reason));
+                        }
+                    }
+                }, 250);
             }}
         />
     );

@@ -257,7 +257,7 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
                                 // eslint-disable-next-line require-atomic-updates
                                 vm.isApplyingGoboscriptProject = true;
                                 try {
-                                    await vm.loadProject(data.sb3);
+                                    await vm.loadProject(data.sb3, {preserveRuntime: true});
                                 } finally {
                                     // eslint-disable-next-line require-atomic-updates
                                     vm.isApplyingGoboscriptProject = false;

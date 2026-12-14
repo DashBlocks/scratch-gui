@@ -24,6 +24,113 @@ const options = {
     automaticLayout: true
 };
 
+const WARNING_DIAGNOSTIC_KINDS = new Set([
+    'FollowedByUnreachableCode',
+    'UnrecognizedKey',
+    'UnusedVariable',
+    'UnusedList',
+    'UnusedStruct',
+    'UnusedProc',
+    'UnusedFunc',
+    'UnusedArg',
+    'UnusedStructField'
+]);
+
+const getDiagnosticKind = diagnostic => {
+    const kind = diagnostic.kind;
+    if (typeof kind === 'string') return kind;
+    if (kind && typeof kind === 'object') return Object.keys(kind)[0];
+    return '';
+};
+
+const translatePosition = (unit, position) => {
+    for (const include of unit.includes) {
+        if (include.unit_range.start > position) continue;
+        if (include.unit_range.end <= position) continue;
+        return [include.source_range.start + position - include.unit_range.start, include];
+    }
+    throw new Error(`Invalid position ${position} in ${unit.path}`);
+};
+
+const convertPosition = (files, include, position) => {
+    const path = include.path.slice('project/'.length);
+    const text = files[path];
+    if (typeof text !== 'string') {
+        throw new Error(`Source unavailable for ${path}`);
+    }
+
+    let offset = 0;
+    let lineNumber = 0;
+    for (const line of text.split('\n')) {
+        if (offset + line.length >= position) {
+            return [lineNumber + 1, position - offset + 1];
+        }
+        offset += line.length + 1;
+        lineNumber++;
+    }
+    return [0, 0];
+};
+
+const createDiagnosticMarkers = (goboscript, artifact, files) => {
+    const markers = [];
+    let hasErrors = false;
+
+    const addDiagnostics = (diagnostics, sprite) => {
+        for (const diagnostic of diagnostics.diagnostics) {
+            const kind = getDiagnosticKind(diagnostic);
+            const isWarning = WARNING_DIAGNOSTIC_KINDS.has(kind);
+            if (!isWarning) hasErrors = true;
+
+            const [start, startInclude] = translatePosition(
+                diagnostics.translation_unit,
+                diagnostic.span.start
+            );
+            const [end, endInclude] = translatePosition(
+                diagnostics.translation_unit,
+                diagnostic.span.end
+            );
+            const [startLineNumber, startColumn] = convertPosition(files, startInclude, start);
+            const [endLineNumber, endColumn] = convertPosition(files, endInclude, end);
+            const path = startInclude.path.slice('project/'.length);
+
+            markers.push({
+                path,
+                marker: {
+                    severity: isWarning ? monaco.MarkerSeverity.Warning : monaco.MarkerSeverity.Error,
+                    message: goboscript.diagnostic_to_string(diagnostic, sprite),
+                    startLineNumber,
+                    startColumn,
+                    endLineNumber,
+                    endColumn
+                }
+            });
+        }
+    };
+
+    const {project, stage_diagnostics: stageDiagnostics, sprites_diagnostics: spriteDiagnostics} = artifact;
+    addDiagnostics(stageDiagnostics, project.stage);
+    for (const [name, diagnostics] of spriteDiagnostics.entries()) {
+        addDiagnostics(diagnostics, project.sprites.get(name));
+    }
+
+    return {markers, hasErrors};
+};
+
+const setDiagnosticMarkers = (modelPrefix, markers) => {
+    const grouped = new Map();
+    for (const {path, marker} of markers) {
+        const group = grouped.get(path) || [];
+        group.push(marker);
+        grouped.set(path, group);
+    }
+
+    for (const [path, fileMarkers] of grouped) {
+        const uri = monaco.Uri.parse(modelPrefix + encodeURIComponent(path));
+        const model = monaco.editor.getModel(uri);
+        if (model) monaco.editor.setModelMarkers(model, 'goboscript', fileMarkers);
+    }
+};
+
 const beforeMount = api => {
     if (!api.languages.getLanguages().some(language => language.id === 'goboscript')) {
         register(api);
@@ -62,6 +169,7 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         let cancelled = false;
         setError(null);
         setFiles(null);
+        monaco.editor.removeAllMarkers('goboscript');
 
         vm.decompileGoboscript(wasmURL)
             .then(projectFiles => {
@@ -81,11 +189,22 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
 
         let cancelled = false;
         setError(null);
+        monaco.editor.removeAllMarkers('goboscript');
 
         vm.compileGoboscript(wasmURL, files)
             .then(async data => {
+                const {goboscript} = await vm.getGoboscriptTools(wasmURL);
+                const {markers, hasErrors} = createDiagnosticMarkers(
+                    goboscript,
+                    data.artifact,
+                    files
+                );
+
+                if (!cancelled) setDiagnosticMarkers(modelPrefix, markers);
+                if (cancelled || hasErrors) return;
+
                 // TODO: Apply artifact to logs
-                if (!cancelled) await vm.loadProject(data.sb3);
+                await vm.loadProject(data.sb3);
                 hasDraft.current = false;
             })
             .catch(reason => {
@@ -95,7 +214,7 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         return () => {
             cancelled = true;
         };
-    }, [active, vm]);
+    }, [active, vm, modelPrefix]);
 
     useEffect(() => () => {
         for (const model of monaco.editor.getModels()) {
@@ -128,6 +247,7 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
             onChange={value => {
                 if (readOnly || typeof value !== 'string') return;
                 hasDraft.current = true;
+                monaco.editor.removeAllMarkers('goboscript');
                 setFiles(current => ({...current, [filePath]: value}));
             }}
         />

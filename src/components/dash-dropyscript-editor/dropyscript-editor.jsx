@@ -35,7 +35,7 @@ const beforeMount = api => {
     });
 };
 
-const DropyscriptEditor = ({active, basePath, dark, editingTargetId, revision, vm}) => {
+const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
     const [files, setFiles] = React.useState(null);
     const [error, setError] = React.useState(null);
     const [readOnly, setReadOnly] = React.useState(false);
@@ -58,8 +58,7 @@ const DropyscriptEditor = ({active, basePath, dark, editingTargetId, revision, v
 
         let cancelled = false;
         setError(null);
-        const siteURL = new URL(basePath || '/', window.location.href);
-        const wasmURL = new URL('goboscript/', siteURL);
+        const wasmURL = new URL('goboscript/', window.location.href);
 
         vm.decompileGoboscript(wasmURL)
             .then(projectFiles => {
@@ -72,7 +71,7 @@ const DropyscriptEditor = ({active, basePath, dark, editingTargetId, revision, v
         return () => {
             cancelled = true;
         };
-    }, [active, basePath, vm]);
+    }, [active, vm]);
 
     React.useEffect(() => () => {
         for (const model of monaco.editor.getModels()) {
@@ -113,7 +112,6 @@ const DropyscriptEditor = ({active, basePath, dark, editingTargetId, revision, v
 
 DropyscriptEditor.propTypes = {
     active: PropTypes.bool.isRequired,
-    basePath: PropTypes.string,
     dark: PropTypes.bool.isRequired,
     editingTargetId: PropTypes.string,
     revision: PropTypes.number.isRequired,

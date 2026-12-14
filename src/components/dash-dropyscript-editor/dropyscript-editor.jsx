@@ -203,7 +203,6 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
                 if (!cancelled) setDiagnosticMarkers(modelPrefix, markers);
                 if (cancelled || hasErrors) return;
 
-                // TODO: Apply artifact to logs
                 await vm.loadProject(data.sb3);
                 hasDraft.current = false;
             })

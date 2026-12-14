@@ -83,9 +83,9 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         setError(null);
 
         vm.compileGoboscript(wasmURL, files)
-            .then(async sb3 => {
+            .then(async data => {
                 // TODO: Apply artifact to logs
-                if (!cancelled) await vm.loadProject(sb3);
+                if (!cancelled) await vm.loadProject(data.sb3);
                 hasDraft.current = false;
             })
             .catch(reason => {

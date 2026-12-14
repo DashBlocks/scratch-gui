@@ -46,7 +46,7 @@ const getDiagnosticKind = diagnostic => {
 const translatePosition = (unit, position) => {
     for (const include of unit.includes) {
         if (include.unit_range.start > position) continue;
-        if (include.unit_range.end <= position) continue;
+        if (include.unit_range.end < position) continue;
         return [include.source_range.start + position - include.unit_range.start, include];
     }
     throw new Error(`Invalid position ${position} in ${unit.path}`);

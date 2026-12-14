@@ -85,7 +85,6 @@ const GUIComponent = props => {
         authorId,
         authorThumbnailUrl,
         authorUsername,
-        basePath,
         backdropLibraryVisible,
         backpackHost,
         backpackVisible,
@@ -458,7 +457,7 @@ const GUIComponent = props => {
                                                 grow={1}
                                                 isVisible={blocksTabVisible && !textMode}
                                                 options={{
-                                                    media: `${basePath}static/${theme.getBlocksMediaFolder()}/`
+                                                    media: `./static/${theme.getBlocksMediaFolder()}/`
                                                 }}
                                                 stageSize={stageSize}
                                                 onOpenCustomExtensionModal={onOpenCustomExtensionModal}
@@ -491,7 +490,6 @@ const GUIComponent = props => {
                                         <DropyscriptEditor
                                             key={codeProjectRevision}
                                             active={blocksTabVisible && textMode}
-                                            basePath={basePath}
                                             dark={theme.isDark()}
                                             editingTargetId={editingTargetId}
                                             revision={codeProjectRevision}
@@ -545,7 +543,6 @@ GUIComponent.propTypes = {
     backdropLibraryVisible: PropTypes.bool,
     backpackHost: PropTypes.string,
     backpackVisible: PropTypes.bool,
-    basePath: PropTypes.string,
     blocksTabVisible: PropTypes.bool,
     blocksId: PropTypes.string,
     canChangeLanguage: PropTypes.bool,
@@ -628,7 +625,6 @@ GUIComponent.propTypes = {
 GUIComponent.defaultProps = {
     backpackHost: null,
     backpackVisible: false,
-    basePath: './',
     blocksId: 'original',
     canChangeLanguage: true,
     canChangeTheme: true,

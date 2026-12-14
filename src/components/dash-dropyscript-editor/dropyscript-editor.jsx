@@ -1,8 +1,10 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import PropTypes from 'prop-types';
 import Editor, {loader} from '@monaco-editor/react';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api.js';
 import 'monaco-editor/esm/vs/editor/editor.all.js';
+
+import LoadingSpinner from '../tw-loading-spinner/spinner.jsx';
 
 import {register} from './dropyscript-syntax.js';
 
@@ -36,13 +38,14 @@ const beforeMount = api => {
 };
 
 const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
-    const [files, setFiles] = React.useState(null);
-    const [error, setError] = React.useState(null);
-    const [readOnly, setReadOnly] = React.useState(false);
+    const [files, setFiles] = useState(null);
+    const [error, setError] = useState(null);
+    const [readOnly, setReadOnly] = useState(false);
+    const wasmURL = new URL('goboscript/', window.location.href);
     const hasDraft = React.useRef(false);
     const modelPrefix = `dash://dropyscript/${revision}/`;
 
-    React.useEffect(() => {
+    useEffect(() => {
         const updateReadOnly = () => {
             const session = vm.dashCollaboration;
             setReadOnly(Boolean(session && !session.canEdit()));
@@ -53,12 +56,11 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         return () => vm.removeListener('DASH_COLLABORATION_STATUS', updateReadOnly);
     }, [vm]);
 
-    React.useEffect(() => {
+    useEffect(() => {
         if (!active || hasDraft.current) return;
 
         let cancelled = false;
         setError(null);
-        const wasmURL = new URL('goboscript/', window.location.href);
 
         vm.decompileGoboscript(wasmURL)
             .then(projectFiles => {
@@ -73,14 +75,35 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
         };
     }, [active, vm]);
 
-    React.useEffect(() => () => {
+    useEffect(() => {
+        if (active || !hasDraft.current) return;
+
+        let cancelled = false;
+        setError(null);
+
+        vm.compileGoboscript(wasmURL)
+            .then(sb3 => {
+                // TODO: Apply artifact to logs
+                if (!cancelled) vm.loadProject(sb3);
+                hasDraft.current = false;
+            })
+            .catch(reason => {
+                if (!cancelled) setError(reason.message || String(reason));
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [active, vm]);
+
+    useEffect(() => () => {
         for (const model of monaco.editor.getModels()) {
             if (model.uri.toString().startsWith(modelPrefix)) model.dispose();
         }
     }, [modelPrefix]);
 
     if (error) return <p role="alert">{error}</p>;
-    if (!files) return <p role="status">{'Loading...'}</p>;
+    if (!files) return <LoadingSpinner />;
 
     const target = vm.runtime.getTargetById(editingTargetId);
     const filePath = target && !target.isStage ? `${target.getName()}.gs` : 'stage.gs';

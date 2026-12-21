@@ -11,6 +11,7 @@ import TWGuiThemeMenu from './tw-theme-gui.jsx';
 import TWBlocksThemeMenu from './tw-theme-blocks.jsx';
 import WallpaperThemeMenu from './dash-theme-wallpaper.jsx';
 import FontThemeMenu from './dash-theme-font.jsx';
+import Addons from './addons.jsx';
 import TWDesktopSettings from './tw-desktop-settings.jsx';
 
 import * as menuBarStyles from './menu-bar.css';
@@ -23,6 +24,7 @@ const SettingsMenu = ({
     canChangeLanguage,
     canChangeTheme,
     isRtl,
+    onClickAddonSettings,
     onClickDesktopSettings,
     onOpenCustomSettings,
     onRequestClose,
@@ -73,6 +75,7 @@ const SettingsMenu = ({
                         <FontThemeMenu />
                     </React.Fragment>
                 )}
+                {onClickAddonSettings && <Addons onClick={onClickAddonSettings} />}
                 {onClickDesktopSettings && <TWDesktopSettings onClick={onClickDesktopSettings} />}
             </MenuSection>
         </MenuBarMenu>
@@ -83,6 +86,7 @@ SettingsMenu.propTypes = {
     canChangeLanguage: PropTypes.bool,
     canChangeTheme: PropTypes.bool,
     isRtl: PropTypes.bool,
+    onClickAddonSettings: PropTypes.func,
     onClickDesktopSettings: PropTypes.func,
     onOpenCustomSettings: PropTypes.func,
     onRequestClose: PropTypes.func,

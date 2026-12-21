@@ -7,8 +7,6 @@ import CloseButton from '../close-button/close-button.jsx';
 import * as styles from './tw-news.css';
 import {isNewYearMode} from '../dash-new-year-mode/new-year-mode.jsx';
 
-import zipprIcon from './zippr.png';
-
 const getIsClosedInLocalStorage = (key, id) => {
     try {
         return localStorage.getItem(key) === id;
@@ -58,33 +56,6 @@ class TWNews extends React.Component {
         }
         return (
             <>
-                {this.props.id === 'new-compiler' && (<div className={styles.news}>
-                    <div className={styles.content}>
-                        <div className={styles.text}>
-                            {/* eslint-disable-next-line max-len */}
-                            {`We rewrote the ${APP_NAME} compiler to make projects run even faster. Bugs are possible. `}
-                            <a
-                                href="https://dashblocks.org/docs/new-compiler"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'Learn more.'}
-                            </a>
-                            {' '}
-                            <a
-                                href="https://dashblocks.org/old-compiler"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'Old compiler.'}
-                            </a>
-                        </div>
-                    </div>
-                    <CloseButton
-                        className={styles.close}
-                        onClick={this.handleClose}
-                    />
-                </div>)}
                 {this.props.id === 'dev-version' && (<div className={styles.news}>
                     <div className={styles.content}>
                         <div className={styles.text}>
@@ -141,32 +112,6 @@ class TWNews extends React.Component {
                                 {'supporting us'}
                             </a>
                             {'!'}
-                        </div>
-                    </div>
-                    <CloseButton
-                        className={styles.close}
-                        onClick={this.handleClose}
-                    />
-                </div>)}
-                {this.props.id === 'collab-zippr' && (<div className={styles.news}>
-                    <div className={styles.content}>
-                        <img
-                            src={zipprIcon}
-                            draggable={false}
-                            className={styles.icon}
-                            width={20}
-                            height={20}
-                        />
-                        <div className={styles.text}>
-                            <b>{'Dash x zippr '}</b>
-                            {`collaboration! Enjoy the festive theme while it lasts. Also you can `}
-                            <a
-                                href="https://www.zipprpj.website/#/"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                {'check zippr out.'}
-                            </a>
                         </div>
                     </div>
                     <CloseButton

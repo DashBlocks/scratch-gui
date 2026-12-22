@@ -60,24 +60,38 @@ const SettingsMenu = ({
             open={settingsMenuOpen}
             place={isRtl ? 'left' : 'right'}
         >
-            <MenuSection>
-                {canChangeLanguage && <LanguageMenu onRequestCloseSettings={onRequestClose} />}
-                {canChangeTheme && (
-                    <React.Fragment>
-                        <TWGuiThemeMenu />
-                        <TWBlocksThemeMenu
-                            onOpenCustomSettings={onOpenCustomSettings}
-                        />
-                        <TWAccentThemeMenu />
-                        <WallpaperThemeMenu
-                            onOpenCustomSettings={onOpenCustomSettings}
-                        />
-                        <FontThemeMenu />
-                    </React.Fragment>
-                )}
-                {onClickAddonSettings && <Addons onClick={onClickAddonSettings} />}
-                {onClickDesktopSettings && <TWDesktopSettings onClick={onClickDesktopSettings} />}
-            </MenuSection>
+            {(canChangeLanguage || canChangeTheme) && (
+                <MenuSection>
+                    {canChangeLanguage && <LanguageMenu onRequestCloseSettings={onRequestClose} />}
+                    {canChangeTheme && (
+                        <>
+                            <TWGuiThemeMenu />
+                            <TWAccentThemeMenu />
+                            <FontThemeMenu />
+                        </>
+                    )}
+                </MenuSection>
+            )}
+            {(onClickAddonSettings || canChangeTheme) && (
+                <MenuSection>
+                    {onClickAddonSettings && <Addons onClick={onClickAddonSettings} />}
+                    {canChangeTheme && (
+                        <>
+                            <TWBlocksThemeMenu
+                                onOpenCustomSettings={onOpenCustomSettings}
+                            />
+                            <WallpaperThemeMenu
+                                onOpenCustomSettings={onOpenCustomSettings}
+                            />
+                        </>
+                    )}
+                </MenuSection>
+            )}
+            {onClickDesktopSettings && (
+                <MenuSection>
+                    <TWDesktopSettings onClick={onClickDesktopSettings} />
+                </MenuSection>
+            )}
         </MenuBarMenu>
     </MenuLabel>
 );

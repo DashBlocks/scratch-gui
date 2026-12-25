@@ -25,6 +25,19 @@ const messages = defineMessages({
     }
 });
 
+const differenceOfSets = (set1, set2) => {
+    const newSet = new Set();
+    for (item of set1) {
+        if (!set2.has(item)) newSet.add(item);
+    }
+    for (item of set2) {
+        if (!set1.has(item)) newSet.add(item);
+    }
+    return newSet;
+};
+const unionOfSets = (set1, set2) => new Set(Array.from(set1).concat(Array.from(set2)));
+const isSubsetOf = (subset, set) => Array.from(subset).every((item) => set.has(item));
+
 class LibraryComponent extends React.Component {
     constructor (props) {
         super(props);
@@ -115,16 +128,16 @@ class LibraryComponent extends React.Component {
         if (this.state.playingItem === null) {
             this.setState(oldState => ({
                 selectedTags: oldState.selectedTags.has(lowerCaseTag) ?
-                    oldState.selectedTags.difference(tagSet) :
-                    oldState.selectedTags.union(tagSet)
+                    differenceOfSets(oldState.selectedTags, tagSet) :
+                    unionOfSets(oldState.selectedTags, tagSet)
             }));
         } else {
             this.props.onItemMouseLeave(this.getFilteredData()[this.state.playingItem]);
             this.setState(oldState => ({
                 playingItem: null,
                 selectedTags: oldState.selectedTags.has(lowerCaseTag) ?
-                    oldState.selectedTags.difference(tagSet) :
-                    oldState.selectedTags.union(tagSet)
+                    differenceOfSets(oldState.selectedTags, tagSet) :
+                    unionOfSets(oldState.selectedTags, tagSet)
             }));
         }
     }
@@ -213,7 +226,7 @@ class LibraryComponent extends React.Component {
         if (this.state.selectedTags.size > 0) {
             filteredItems = filteredItems.filter(dataItem => (
                 dataItem.tags &&
-                this.state.selectedTags.isSubsetOf(new Set(dataItem.tags.map(i => i.toLowerCase())))
+                isSubsetOf(new Set(dataItem.tags.map(i => i.toLowerCase())), this.state.selectedTags)
             ));
         }
 

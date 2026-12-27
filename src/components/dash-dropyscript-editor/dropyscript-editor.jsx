@@ -28,7 +28,7 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
     const [readOnly, setReadOnly] = useState(false);
     const hasDraft = React.useRef(false);
     const filesRef = React.useRef(null);
-    const modelPrefix = 'dash://dropyscript/';
+    const modelPrefix = `dash://dropyscript/${revision}/`;
 
     useEffect(() => {
         const updateReadOnly = () => {

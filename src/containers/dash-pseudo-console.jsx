@@ -21,7 +21,6 @@ class PseudoConsole extends React.Component {
             linesCount: 200,
             shownLinesCount: 25
         };
-        this.props.vm.runtime.console = this;
     }
     get realCursor () {
         const row = Math.max(0, Math.min(
@@ -34,6 +33,12 @@ class PseudoConsole extends React.Component {
                 0, Math.min((this.props.lines[row] || '').length - 1, Math.round(+this.props.cursor.symbol))
             )
         };
+    }
+    componentDidMount () {
+        this.props.vm.runtime.console = this;
+    }
+    componentWillUnmount () {
+        delete this.props.vm.runtime.console;
     }
     clear () {
         this.props.setConsoleLines(new Array());

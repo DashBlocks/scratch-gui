@@ -191,7 +191,9 @@ const GUIComponent = props => {
             title: 'Blocks'
         },
         {
-            handleClick: () => setCodeMode('text'),
+            handleClick: () =>
+                window.location.href.startsWith('https://dashblocks.org/scratch-gui') ?
+                    setCodeMode('text') : alert("Coming soon..."),
             icon: textCodeIcon,
             isSelected: textMode,
             title: 'Text'

@@ -1,14 +1,6 @@
-<img src="images/chickenmod.png" alt="ChickenMod" width="20%">
-<sub>scratch-gui</sub>
-
-@TurboWarp/scratch-gui modified for use in [Dash](https://dashblocks.org/) (@DashBlocks/scratch-gui)
-
-## Setup
-
-See https://dashblocks.org/docs/development/getting-started to setup the complete TurboWarp environment.
-
-If you just want to play with the GUI then it's the same process as upstream scratch-gui.
-
+<img src="images/chickenmod.png" alt="ChickenMod" width="40%">
+# scratch-gui
+> A GUI For ChickenMod
 ## License
 
 ChickenMod's modifications to Scratch are licensed under the GNU General Public License v3.0. See LICENSE or https://www.gnu.org/licenses/ for details.

@@ -1,4 +1,4 @@
-<div style="display: flex"><img src="images/chickenmod.png"></img>scratch-gui</div>
+<img src="images/chickenmod.png" width=40%></img>scratch-gui
 
 @TurboWarp/scratch-gui modified for use in [Dash](https://dashblocks.org/) (@DashBlocks/scratch-gui)
 
@@ -10,7 +10,7 @@ If you just want to play with the GUI then it's the same process as upstream scr
 
 ## License
 
-Dash's modifications to Scratch are licensed under the GNU General Public License v3.0. See LICENSE or https://www.gnu.org/licenses/ for details.
+ChickenMod's modifications to Scratch are licensed under the GNU General Public License v3.0. See LICENSE or https://www.gnu.org/licenses/ for details.
 
 The following is the original license for scratch-gui, which we are required to retain. This is NOT the license of this project.
 

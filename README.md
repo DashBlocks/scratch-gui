@@ -1,4 +1,4 @@
-<img src="images/chickenmod.png" width=40%></img>scratch-gui
+<img src="images/chickenmod.png" width=20%></img><a font-size=20%>scratch-gui</a>
 
 @TurboWarp/scratch-gui modified for use in [Dash](https://dashblocks.org/) (@DashBlocks/scratch-gui)
 

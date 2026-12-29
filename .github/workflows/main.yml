@@ -9,8 +9,11 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,7 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: "npm"
-      
+
       - name: Install Dependencies
         run: npm ci --legacy-peer-deps
 
@@ -37,19 +40,9 @@ jobs:
 
       - name: Build Scratch
         run: npm run build
-      
-      - name: Upload the pages artifact
-        uses: actions/upload-pages-artifact@v3
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: ./build
-  
-  deploy:
-    needs: build
-    permissions:
-      pages: write
-      id-token: write
-    runs-on: ubuntu-latest
-    steps:
-      - name: Publish Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build

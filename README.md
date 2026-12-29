@@ -1,4 +1,4 @@
-# @DashBlocks/scratch-gui
+<p style="text-align: center">Text</p><img src="images/chipywarp"></img># 🐣 @DChipywarp/scratch-gui</p>
 
 @TurboWarp/scratch-gui modified for use in [Dash](https://dashblocks.org/) (@DashBlocks/scratch-gui)
 

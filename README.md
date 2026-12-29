@@ -1,7 +1,7 @@
 <img src="images/chickenmod.png" alt="ChickenMod" width="40%">
-# scratch-gui
+<big>🐣 Chicken Mod GUI</big>
 
-> A GUI For ChickenMod
+> A GUI For ChickenMod, a main repo for combine all repo into one 🐔
 ## License
 
 ChickenMod's modifications to Scratch are licensed under the GNU General Public License v3.0. See LICENSE or https://www.gnu.org/licenses/ for details.

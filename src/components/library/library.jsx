@@ -27,10 +27,10 @@ const messages = defineMessages({
 
 const differenceOfSets = (set1, set2) => {
     const newSet = new Set();
-    for (item of set1) {
+    for (const item of set1) {
         if (!set2.has(item)) newSet.add(item);
     }
-    for (item of set2) {
+    for (const item of set2) {
         if (!set1.has(item)) newSet.add(item);
     }
     return newSet;

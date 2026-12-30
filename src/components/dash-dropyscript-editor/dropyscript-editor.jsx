@@ -46,9 +46,14 @@ const DropyscriptEditor = ({active, dark, editingTargetId, revision, vm}) => {
 
         let cancelled = false;
         setError(null);
-        // setFiles(null);
+        setFiles(null);
 
-        setFiles(files || {});
+        const target = vm.runtime.getTargetById(editingTargetId);
+        const filePath = (target && !target.isStage) ? target.getName() : 'Stage';
+        const text = files[filePath];
+        if (!text) {
+            setFiles(prev => prev[filePath] = "");
+        }
 
         return () => {
             cancelled = true;
